@@ -1,7 +1,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Hls from "hls.js";
-import dashjs from "dashjs";
+import * as dashjs from "dashjs";;
 import mpegts from "mpegts.js";
 import type { Channel } from "../types/channel";
 
