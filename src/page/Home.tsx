@@ -1,7 +1,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Hls from "hls.js";
-import * as dashjs from "dashjs";;
+import * as dashjs from "dashjs";
 import mpegts from "mpegts.js";
 import type { Channel } from "../types/channel";
 
@@ -24,9 +24,11 @@ export const Home = ({ selectedChannel }: HomeProps) => {
         if (!video || !selectedChannel) return;
 
         let hls: Hls | null = null;
+
         let dashPlayer: ReturnType<
             ReturnType<typeof dashjs.MediaPlayer>["create"]
         > | null = null;
+
         let tsPlayer: ReturnType<typeof mpegts.createPlayer> | null = null;
 
         let destroyed = false;
@@ -267,7 +269,11 @@ export const Home = ({ selectedChannel }: HomeProps) => {
                         }
                     );
 
-                    tsPlayer.play().catch(() => {});
+                    const playPromise = tsPlayer.play();
+
+                    if (playPromise !== undefined) {
+                        playPromise.catch(() => {});
+                    }
                 }
 
                 // Formatos nativos
@@ -278,7 +284,9 @@ export const Home = ({ selectedChannel }: HomeProps) => {
                     video.play().catch(() => {});
                 }
 
-            } catch {
+            } catch (error) {
+                console.error("Error al iniciar el reproductor:", error);
+
                 showError(
                     "No se pudo identificar o iniciar la transmisión."
                 );
